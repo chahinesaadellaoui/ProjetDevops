@@ -24,6 +24,14 @@ pipeline {
                 sh 'ls -la target/*.jar'
             }
         }
+        stage('SonarQube Analysis') {
+    steps {
+        withSonarQubeEnv(installationName: 'devops') {
+            sh 'mvn clean verify sonar:sonar -DskipTests'
+        }
+    }
+}
+
     }
 
     post {
